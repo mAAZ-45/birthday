@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halima's Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:'Poppins',sans-serif;
+height:100vh;
+overflow:hidden;
+background:linear-gradient(135deg,#ffdde1,#ee9ca7,#c3cfe2);
+background-size:300% 300%;
+animation:bgMove 10s ease infinite;
+color:#4a2c40;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Stars Sparkle */
+body::before{
+content:'';
+position:fixed;
+width:100%;
+height:100%;
+background:url("https://www.transparenttextures.com/patterns/stardust.png");
+opacity:0.4;
+animation:stars 60s linear infinite;
+z-index:-1;
+}
+@keyframes stars{
+from{background-position:0 0;}
+to{background-position:1000px 1000px;}
+}
+
+/* Scene */
+.scene{
+position:absolute;
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+transition:1s ease;
+}
+
+.hidden{opacity:0;pointer-events:none;}
+.visible{opacity:1;}
+
+/* Glass Card */
+.card{
+background:rgba(255,255,255,0.35);
+padding:50px;
+border-radius:25px;
+backdrop-filter:blur(15px);
+box-shadow:0 20px 40px rgba(0,0,0,0.15);
+text-align:center;
+}
+
+/* Question */
+h1{
+font-family:'Playfair Display',serif;
+font-size:2.5rem;
+margin-bottom:30px;
+animation:floatText 4s ease-in-out infinite;
+}
+
+@keyframes floatText{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+button{
+padding:12px 30px;
+border:none;
+border-radius:40px;
+font-size:1rem;
+cursor:pointer;
+margin:10px;
+transition:0.3s;
+}
+
+#yesBtn{
+background:#ff9ecf;
+color:white;
+box-shadow:0 10px 20px rgba(255,158,207,0.4);
+}
+#yesBtn:hover{
+transform:scale(1.1);
+}
+
+#noBtn{
+background:#ffffff80;
+color:#4a2c40;
+position:absolute;
+}
+
+/* Second Scene */
+.centerText{
+font-family:'Playfair Display',serif;
+font-size:3rem;
+color:#ffffff;
+text-shadow:0 10px 30px rgba(0,0,0,0.3);
+animation:floatText 4s infinite;
+z-index:2;
+}
+
+/* Floating Images */
+.gallery{
+position:absolute;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:1;
+}
+
+.gallery img{
+position:absolute;
+width:200px;
+height:200px;
+object-fit:cover;
+border-radius:20px;
+opacity:0.7;
+filter:blur(1px);
+animation:floatImg 10s ease-in-out infinite;
+}
+
+@keyframes floatImg{
+0%,100%{transform:translateY(0) rotate(0deg);}
+50%{transform:translateY(-50px) rotate(5deg);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Scene 1 -->
+<div class="scene visible" id="scene1">
+<div class="card">
+<h1>Is Halima's Birthday Today? 🎀</h1>
+<button id="yesBtn">Yes 💖</button>
+<button id="noBtn">No 🙈</button>
+</div>
+</div>
+
+<!-- Scene 2 -->
+<div class="scene hidden" id="scene2">
+
+<div class="gallery">
+<img src="photo1.jpg" style="top:10%;left:10%;">
+<img src="photo2.jpg" style="top:20%;left:70%;">
+<img src="photo3.jpg" style="top:60%;left:15%;">
+<img src="photo4.jpg" style="top:70%;left:60%;">
+<img src="photo5.jpg" style="top:35%;left:40%;">
+<img src="photo6.jpg" style="top:50%;left:80%;">
+<img src="photo7.jpg" style="top:75%;left:30%;">
+<img src="photo8.jpg" style="top:5%;left:50%;">
+<img src="photo9.jpg" style="top:45%;left:5%;">
+<img src="photo10.jpg" style="top:15%; left:30%;">
+<img src="photo11.jpg" style="top:65%; left:45%;">
+<img src="photo12.jpg" style="top:25%; left:60%;">
+<img src="photo13.jpg" style="top:85%; left:75%;">
+
+</div>
+
+<div class="centerText">
+🎉 Happy Birthday Halima ✨
+</div>
+
+</div>
+
+<script>
+
+
+/* Controlled No Button Movement */
+const noBtn = document.getElementById("noBtn");
+
+document.addEventListener("mousemove", function(e){
+const rect = noBtn.getBoundingClientRect();
+const distance = Math.hypot(
+e.clientX - (rect.left + rect.width/2),
+e.clientY - (rect.top + rect.height/2)
+);
+
+if(distance < 120){
+const x = Math.random() * (window.innerWidth - 100);
+const y = Math.random() * (window.innerHeight - 50);
+noBtn.style.left = x + "px";
+noBtn.style.top = y + "px";
+}
+});
+
+/* Smooth YES Transition */
+document.getElementById("yesBtn").onclick = function(){
+
+const scene1 = document.getElementById("scene1");
+const scene2 = document.getElementById("scene2");
+
+/* Fade out scene1 */
+scene1.style.opacity = "0";
+scene1.style.transition = "opacity 1s ease";
+
+/* After fade out complete */
+setTimeout(function(){
+scene1.style.display = "none";
+scene2.classList.remove("hidden");
+scene2.style.opacity = "0";
+scene2.style.transition = "opacity 1.5s ease";
+setTimeout(function(){
+scene2.style.opacity = "1";
+},100);
+},1000);
+
+};
+
+</script>
+
+</body>
+</html>
